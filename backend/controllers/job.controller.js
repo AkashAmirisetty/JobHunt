@@ -18,7 +18,7 @@ export const postJob=async(req,res)=>{
             jobType,
             experienceLevel: experience,
             position,
-            comapany:companyId,
+            company:companyId,
             created_by: userId
         });
         return res.status(200).json({
@@ -40,7 +40,9 @@ export const getAllJobs=async(req,res)=>{
                 {description:{$regex:keyword, $options:"i"}},
             ]
             };
-        const jobs=await Job.find(query)
+        const jobs=await Job.find(query).populate({
+            path: "company"
+        }).sort({createdAt: -1});
         if(!jobs){
             return res.status(404).json({
                 message:"Job not found",

@@ -10,7 +10,7 @@ const jobSchema= new mongoose.Schema({
         required: true,
     },
     requirements: {
-        type: String
+        type: [String]
     },
     salary: {
         type: Number,
@@ -32,7 +32,7 @@ const jobSchema= new mongoose.Schema({
         type: Number,
         required: true,
     },
-    comapany:{
+    company:{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Company',
         required: true
